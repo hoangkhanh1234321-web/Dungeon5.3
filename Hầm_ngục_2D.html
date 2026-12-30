@@ -186,10 +186,10 @@ const dist=(x,y)=>Math.hypot(p.x-x,(p.y-y)*1.4);
 function pose(f,dur){boss.anim={f,dur,t:0};boss.d=p.x<B0.x?-1:1}
 function bossAttack(){const rage=boss.hp<18750,k=Math.random()*(rage?4:3)|0;boss.cd=rage?1.2:1.8;
  if(k==0)pose(['a0','a1','a2'],.7);else if(k==2)pose(['m0'],1.6);else pose(['c0'],1.2);
- if(k==0){const x=B0.x,y=B0.y-70,d=Math.hypot(p.x-x,p.y-20-y)||1;for(const o of[-.5,-.25,0,.25,.5]){const an=Math.atan2(p.y-20-y,p.x-x)+o;hz.push({k:'ring',x,y,an,vx:Math.cos(an)*210,vy:Math.sin(an)*210,w:0,l:3,t:0,r:30,dmg:320})}}
- else if(k==1)for(let i=0;i<11;i++)hz.push({k:'sword',x:p.x+(i?Math.random()*200-100:0),y:p.y+(i?Math.random()*130-65:0),w:.9+i*.08,l:.35,t:0,r:42,dmg:360});
- else if(k==2)hz.push({k:'slam',x:B0.x,y:B0.y,w:1.1,l:.5,t:0,r:260,dmg:640});
- else{say('Thánh Quang Vô Tận!');for(let i=0;i<15;i++)hz.push({k:'pillar',x:p.x+(i?Math.random()*360-180:0),y:p.y+(i?Math.random()*240-120:0),w:1.1+i*.1,l:.5,t:0,r:58,dmg:520})}}
+ if(k==0){const x=B0.x,y=B0.y-70,d=Math.hypot(p.x-x,p.y-20-y)||1;for(const o of[-.5,-.25,0,.25,.5]){const an=Math.atan2(p.y-20-y,p.x-x)+o;hz.push({k:'ring',x,y,an,vx:Math.cos(an)*210,vy:Math.sin(an)*210,w:0,l:3,t:0,r:30,dmg:160})}}
+ else if(k==1)for(let i=0;i<11;i++)hz.push({k:'sword',x:p.x+(i?Math.random()*200-100:0),y:p.y+(i?Math.random()*130-65:0),w:.9+i*.08,l:.35,t:0,r:42,dmg:180});
+ else if(k==2)hz.push({k:'slam',x:B0.x,y:B0.y,w:1.1,l:.5,t:0,r:260,dmg:320});
+ else{say('Thánh Quang Vô Tận!');for(let i=0;i<15;i++)hz.push({k:'pillar',x:p.x+(i?Math.random()*360-180:0),y:p.y+(i?Math.random()*240-120:0),w:1.1+i*.1,l:.5,t:0,r:58,dmg:260})}}
 function bossUpdate(dt){msgT-=dt;me.inv-=dt;me.shield-=dt;boss.flash-=dt;
  if((fieldT-=dt)<=0){fieldT=.25;field=flow()}
  for(const e of fx)if(e.dmg&&e.t>=0){e.seen||=new Set;const test=o=>{if(e.seen.has(o))return false;const hit=e.aoe?dist(o.x,o.y)<e.aoe:Math.abs(e.x-o.x)<95&&Math.abs(e.y-o.y)<95;if(hit)e.seen.add(o);return hit};strike(test,e.dmg)}
