@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>TUGEON</title>
 <meta name="claude:search" content="Game hầm ngục 2D pixel nhìn từ trên xuống: điều khiển kỵ sĩ bóng tối, hạ quái chui ra từ cửa phụ, qua 5 hầm và đấu boss ở hầm cuối.">
 <style>
@@ -602,4 +602,16 @@ load(1);requestAnimationFrame(loop);
 </style>
 <div id="rotate"><span>📱↻</span>Vui lòng xoay ngang điện thoại để chơi!</div>
 <script>addEventListener('click',e=>{if(!e.target.closest('#menu .go,#menu .cont')||!matchMedia('(pointer:coarse)').matches)return;const d=document.documentElement;Promise.resolve(d.requestFullscreen&&d.requestFullscreen()).then(()=>screen.orientation.lock('landscape')).catch(()=>{})},true)</script>
+<style>
+html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;-webkit-touch-callout:none}
+body *{touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-touch-callout:none}
+canvas,nav,nav *{touch-action:none}
+</style>
+<script>
+(()=>{const stop=e=>e.preventDefault(),o={passive:false};
+['gesturestart','gesturechange','gestureend','dblclick','contextmenu'].forEach(t=>document.addEventListener(t,stop,o));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},o);
+let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<350&&e.cancelable&&!e.target.closest('button,input,label,a,select'))e.preventDefault();last=n},o);
+})();
+</script>
 </body></html>
